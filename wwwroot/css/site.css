@@ -1,0 +1,8 @@
+body { background: #ffffff; color: #222; }
+h1, h2, h3 { color: #2a8f3e; } /* titre vert */
+.btn-gold { background: gold; color: #111; border-radius: .4rem; padding: .4rem .8rem; }
+.table thead th { background: #f8f9fa; }
+.card { border-radius: .8rem; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+.form-section { background: #fff; padding: 1.4rem; border-radius: .6rem; }
+.article-row { margin-bottom: .6rem; }
+.pagination .page-link { color: #2a8f3e; }

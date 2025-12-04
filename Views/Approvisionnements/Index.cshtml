@@ -1,0 +1,52 @@
+@model IEnumerable<GES_APPRO.Models.Approvisionnement>
+
+<h2 class="mb-4 text-success fw-bold">Liste des approvisionnements</h2>
+
+<div class="card p-3 mb-4">
+    <form method="get" class="row">
+
+        <div class="col-md-3">
+            <label class="form-label">Du</label>
+            <input type="date" name="du" value="@ViewBag.Du" class="form-control" onchange="this.form.submit()" />
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Au</label>
+            <input type="date" name="au" value="@ViewBag.Au" class="form-control" onchange="this.form.submit()" />
+        </div>
+
+    </form>
+</div>
+
+<table class="table table-bordered">
+    <thead class="table-light">
+        <tr>
+            <th>Référence</th>
+            <th>Date</th>
+            <th>Fournisseur</th>
+            <th>Nombre d’articles</th>
+            <th>Montant total</th>
+            <th>Statut</th>
+            <th style="width:120px">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var a in Model)
+        {
+            var total = a.ApprovisionnementArticles.Sum(x => x.Prix * x.Quantite);
+            <tr>
+                <td>@a.Numero</td>
+                <td>@a.Date.ToString("dd/MM/yyyy")</td>
+                <td>@a.Fournisseur</td>
+                <td>@a.ApprovisionnementArticles.Count()</td>
+                <td>@total.ToString("N0") FCFA</td>
+                <td><span class="badge bg-success">Validé</span></td>
+                <td>
+                    <a class="btn btn-sm btn-primary">Voir</a>
+                    <a class="btn btn-sm btn-danger">Suppr</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

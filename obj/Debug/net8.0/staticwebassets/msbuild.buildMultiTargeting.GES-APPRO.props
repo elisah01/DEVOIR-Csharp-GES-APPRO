@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\GES-APPRO.props" />
+</Project>

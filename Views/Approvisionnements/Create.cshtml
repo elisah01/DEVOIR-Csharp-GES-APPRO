@@ -1,0 +1,154 @@
+@model GES_APPRO.Models.Approvisionnement
+
+<h2 class="mb-4 text-success fw-bold">Nouvel approvisionnement</h2>
+
+<div class="card p-4">
+
+    <form method="post">
+
+        <div class="row mb-4">
+
+            <!-- Informations générales -->
+            <div class="col-md-6">
+                <h5 class="fw-bold mb-3">Informations générales</h5>
+
+                <div class="mb-3">
+                    <label class="form-label">Date d’approvisionnement</label>
+                    <input asp-for="Date" type="date" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Fournisseur</label>
+                    <select asp-for="Fournisseur" class="form-control">
+                        <option value="">Sélectionner un fournisseur</option>
+                        <option>FOURNISSEUR 1</option>
+                        <option>FOURNISSEUR 2</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Référence</label>
+                    <input asp-for="Numero" class="form-control" placeholder="Référence de l’approvisionnement" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Observations</label>
+                    <textarea asp-for="Remarques" rows="3" class="form-control"
+                              placeholder="Observations ou commentaires sur cet approvisionnement"></textarea>
+                </div>
+            </div>
+
+            <!-- Détails de l’approvisionnement -->
+            <div class="col-md-6">
+                <h5 class="fw-bold mb-3">Détails de l’approvisionnement</h5>
+
+                <div class="mb-3">
+                    <label class="form-label">Article</label>
+                    <select id="articleSelect" class="form-control">
+                        <option value="">Sélectionner un article</option>
+                        <option value="Stylo" data-price="200">Stylo</option>
+                        <option value="Cahier" data-price="500">Cahier</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Quantité</label>
+                        <input id="qteInput" type="number" min="1" value="1" class="form-control" />
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Prix unitaire (FCFA)</label>
+                        <input id="puInput" type="number" step="0.01" class="form-control" />
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Montant total (FCFA)</label>
+                        <input id="totalInput" type="number" class="form-control" readonly />
+                    </div>
+                </div>
+
+                <div class="text-end">
+                    <button type="button" id="addArticleBtn" class="btn btn-success">
+                        + Ajouter un article
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <hr />
+
+        <h5 class="fw-bold mb-3">Articles ajoutés</h5>
+
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Article</th>
+                    <th>Quantité</th>
+                    <th>Prix unitaire</th>
+                    <th>Montant</th>
+                    <th style="width: 80px">Action</th>
+                </tr>
+            </thead>
+            <tbody id="articlesContainer"></tbody>
+        </table>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-gold">Enregistrer</button>
+            <a href="/Approvisionnements" class="btn btn-secondary">Annuler</a>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    function updateTotal() {
+        let qte = Number(document.getElementById("qteInput").value);
+        let pu = Number(document.getElementById("puInput").value);
+        document.getElementById("totalInput").value = qte * pu;
+    }
+
+    document.getElementById("qteInput").oninput = updateTotal;
+    document.getElementById("puInput").oninput = updateTotal;
+
+    document.getElementById("articleSelect").onchange = function () {
+        let price = this.selectedOptions[0].getAttribute("data-price");
+        document.getElementById("puInput").value = price;
+        updateTotal();
+    };
+
+    let index = 0;
+
+    document.getElementById("addArticleBtn").onclick = function () {
+
+        let article = document.getElementById("articleSelect").value;
+        let qte = document.getElementById("qteInput").value;
+        let pu = document.getElementById("puInput").value;
+        let total = document.getElementById("totalInput").value;
+
+        if (!article) return;
+
+        let row = `
+        <tr>
+            <td>
+                ${article}
+                <input type="hidden" name="articles[${index}].Designation" value="${article}" />
+            </td>
+            <td>
+                ${qte}
+                <input type="hidden" name="articles[${index}].Quantite" value="${qte}" />
+            </td>
+            <td>
+                ${pu}
+                <input type="hidden" name="articles[${index}].Prix" value="${pu}" />
+            </td>
+            <td>${total}</td>
+            <td><button type="button" class="btn btn-danger btn-sm" onclick="this.closest('tr').remove()">X</button></td>
+        </tr>`;
+
+        document.getElementById("articlesContainer").insertAdjacentHTML("beforeend", row);
+
+        index++;
+    };
+</script>
